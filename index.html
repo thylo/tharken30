@@ -1,0 +1,1604 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THARKEN - FAT KICKS ONLY 💣</title>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/granim@2.0.0/dist/granim.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background: #0a0a0a;
+            color: #ff0000;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .title {
+            font-size: 4rem;
+            font-weight: bold;
+            letter-spacing: 8px;
+            text-shadow: 0 0 20px #ff0000, 0 0 40px #ff0000;
+            margin-bottom: 10px;
+            animation: glitch 3s infinite;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: #ffff00;
+            letter-spacing: 4px;
+            text-shadow: 0 0 10px #ffff00;
+        }
+
+        @keyframes glitch {
+            0%, 90%, 100% { transform: translate(0); }
+            92% { transform: translate(-2px, 2px); }
+            94% { transform: translate(2px, -2px); }
+            96% { transform: translate(-2px, -2px); }
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        @media (max-width: 900px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .sequencer-panel {
+            background: #1a1a1a;
+            border: 3px solid #ff0000;
+            padding: 30px;
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.3);
+        }
+
+        .controls {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            background: #ff0000;
+            color: #000;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: 'Courier New', monospace;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.2s;
+            box-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+        }
+
+        .btn:hover {
+            background: #ffff00;
+            box-shadow: 0 0 20px rgba(255, 255, 0, 0.8);
+            transform: scale(1.05);
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        .btn.playing {
+            background: #ffff00;
+            animation: pulse 0.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 10px rgba(255, 255, 0, 0.5); }
+            50% { box-shadow: 0 0 30px rgba(255, 255, 0, 1); }
+        }
+
+        .bpm-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #0a0a0a;
+            padding: 10px 20px;
+            border: 2px solid #ff0000;
+        }
+
+        .bpm-control input {
+            width: 80px;
+            background: #1a1a1a;
+            color: #ff0000;
+            border: 1px solid #ff0000;
+            padding: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .bpm-control label {
+            color: #ffff00;
+            font-weight: bold;
+        }
+
+        .tts-section {
+            background: #0a0a0a;
+            border: 2px solid #ff00ff;
+            padding: 15px;
+            margin-top: 20px;
+            box-shadow: 0 0 15px rgba(255, 0, 255, 0.3);
+        }
+
+        .tts-controls {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .tts-input {
+            flex: 1;
+            min-width: 250px;
+            background: #1a1a1a;
+            color: #ff00ff;
+            border: 2px solid #ff00ff;
+            padding: 12px 15px;
+            font-family: 'Courier New', monospace;
+            font-size: 1rem;
+            font-weight: bold;
+        }
+
+        .tts-input::placeholder {
+            color: #666;
+        }
+
+        .tts-input:focus {
+            outline: none;
+            box-shadow: 0 0 10px rgba(255, 0, 255, 0.5);
+        }
+
+        .tts-repeat {
+            width: 60px;
+            background: #1a1a1a;
+            color: #ff00ff;
+            border: 2px solid #ff00ff;
+            padding: 12px 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 1rem;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .tts-repeat:focus {
+            outline: none;
+            box-shadow: 0 0 10px rgba(255, 0, 255, 0.5);
+        }
+
+        .btn-tts {
+            background: #ff00ff;
+            color: #000;
+        }
+
+        .btn-tts:hover {
+            background: #00ffff;
+        }
+
+        .track-label {
+            color: #ffff00;
+            font-size: 0.8rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-top: 20px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .sequencer-grid {
+            display: grid;
+            grid-template-columns: repeat(16, 1fr);
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .step {
+            aspect-ratio: 1;
+            background: #0a0a0a;
+            border: 2px solid #333;
+            cursor: pointer;
+            transition: all 0.1s;
+            position: relative;
+        }
+
+        .step:hover {
+            border-color: #ff0000;
+        }
+
+        .step.active {
+            background: #ff0000;
+            border-color: #ff0000;
+            box-shadow: 0 0 10px rgba(255, 0, 0, 0.8);
+        }
+
+        .step.playing {
+            border-color: #ffff00;
+            box-shadow: 0 0 20px rgba(255, 255, 0, 1);
+            animation: stepPulse 0.1s;
+        }
+
+        @keyframes stepPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .step.playing.active {
+            background: #ffff00;
+        }
+
+        .dj-panel {
+            background: #1a1a1a;
+            border: 3px solid #ffff00;
+            padding: 20px;
+            box-shadow: 0 0 30px rgba(255, 255, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #granim-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: 0;
+        }
+
+        #granim-canvas.active {
+            opacity: 0.4;
+        }
+
+        .dj-container {
+            width: 200px;
+            height: 320px;
+            position: relative;
+            margin: 20px 0;
+            z-index: 1;
+        }
+
+        /* Public / Crowd */
+        .crowd {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            align-items: flex-end;
+            z-index: 0;
+        }
+
+        .crowd-person {
+            width: 12px;
+            height: 30px;
+            background: linear-gradient(180deg, #333 0%, #666 100%);
+            border-radius: 6px 6px 0 0;
+            position: relative;
+            animation: crowdBounce 0.5s ease-in-out infinite;
+        }
+
+        .crowd-person:nth-child(1) { animation-delay: 0s; height: 35px; }
+        .crowd-person:nth-child(2) { animation-delay: 0.1s; height: 28px; }
+        .crowd-person:nth-child(3) { animation-delay: 0.2s; height: 32px; }
+        .crowd-person:nth-child(4) { animation-delay: 0.3s; height: 30px; }
+        .crowd-person:nth-child(5) { animation-delay: 0.4s; height: 36px; }
+        .crowd-person:nth-child(6) { animation-delay: 0.1s; height: 29px; }
+        .crowd-person:nth-child(7) { animation-delay: 0.2s; height: 33px; }
+        .crowd-person:nth-child(8) { animation-delay: 0.3s; height: 31px; }
+
+        .crowd-person.active {
+            background: linear-gradient(180deg, #ff0000 0%, #ffff00 100%);
+        }
+
+        @keyframes crowdBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        /* DJ redesign - cleaner version */
+        .dj-stage {
+            position: absolute;
+            bottom: 60px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 140px;
+            height: 180px;
+        }
+
+        .dj-body {
+            width: 70px;
+            height: 90px;
+            background: linear-gradient(180deg, #ff0000 0%, #cc0000 100%);
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 35px 35px 0 0;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+
+        .dj-tshirt {
+            width: 60px;
+            height: 60px;
+            background: #ffffff;
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 30px 30px 0 0;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .dj-head {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #ffff00 0%, #ffdd00 100%);
+            border-radius: 50%;
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 3px solid #ff0000;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+
+        .dj-sunglasses {
+            width: 35px;
+            height: 12px;
+            background: #000;
+            position: absolute;
+            top: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 6px;
+        }
+
+        .dj-sunglasses::before,
+        .dj-sunglasses::after {
+            content: '';
+            position: absolute;
+            width: 14px;
+            height: 10px;
+            background: #111;
+            border-radius: 3px;
+            top: 1px;
+        }
+
+        .dj-sunglasses::before {
+            left: 2px;
+        }
+
+        .dj-sunglasses::after {
+            right: 2px;
+        }
+
+        .dj-smile {
+            width: 20px;
+            height: 10px;
+            border: 2px solid #ff0000;
+            border-top: none;
+            border-radius: 0 0 10px 10px;
+            position: absolute;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .dj-arm {
+            width: 60px;
+            height: 12px;
+            background: linear-gradient(90deg, #ff0000 0%, #cc0000 100%);
+            position: absolute;
+            top: 25px;
+            right: -35px;
+            transform-origin: left center;
+            border-radius: 6px;
+            transition: transform 0.1s ease-out;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .dj-arm.pumping {
+            animation: armPump 0.15s ease-in-out;
+        }
+
+        @keyframes armPump {
+            0% { transform: rotate(0deg); }
+            50% { transform: rotate(-35deg) translateY(-8px); }
+            100% { transform: rotate(0deg); }
+        }
+
+        .dj-hand {
+            width: 16px;
+            height: 16px;
+            background: linear-gradient(135deg, #ffff00 0%, #ffdd00 100%);
+            border-radius: 50%;
+            position: absolute;
+            right: -8px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: 2px solid #ff0000;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .dj-deck {
+            width: 100px;
+            height: 20px;
+            background: #333;
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 4px;
+            border: 2px solid #666;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.4);
+        }
+
+        .dj-deck::before {
+            content: '';
+            width: 12px;
+            height: 12px;
+            background: #ff0000;
+            position: absolute;
+            top: 4px;
+            left: 20px;
+            border-radius: 50%;
+            box-shadow: 0 0 8px rgba(255,0,0,0.6);
+        }
+
+        .dj-deck::after {
+            content: '';
+            width: 12px;
+            height: 12px;
+            background: #ffff00;
+            position: absolute;
+            top: 4px;
+            right: 20px;
+            border-radius: 50%;
+            box-shadow: 0 0 8px rgba(255,255,0,0.6);
+        }
+
+        .dj-legs {
+            display: none; /* Hidden for cleaner look */
+        }
+
+        .stats {
+            color: #ffff00;
+            font-size: 0.9rem;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .stats div {
+            margin: 8px 0;
+            letter-spacing: 2px;
+        }
+
+        .visualizer {
+            height: 60px;
+            background: #0a0a0a;
+            border: 2px solid #333;
+            margin-top: 20px;
+            display: flex;
+            align-items: flex-end;
+            gap: 4px;
+            padding: 5px;
+            overflow: hidden;
+        }
+
+        .visualizer-bar {
+            flex: 1;
+            background: #ff0000;
+            transition: height 0.05s;
+            box-shadow: 0 0 5px rgba(255, 0, 0, 0.5);
+        }
+
+        .info-footer {
+            text-align: center;
+            color: #666;
+            font-size: 0.8rem;
+            margin-top: 30px;
+            letter-spacing: 2px;
+        }
+
+        .kick-flash {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 0, 0, 0.1);
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.1s;
+        }
+
+        .kick-flash.active {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="container" x-data="sequencer()">
+        <div class="header">
+            <h1 class="title">THARKEN</h1>
+            <p class="subtitle">💣 FAT KICKS ONLY 💣</p>
+        </div>
+
+        <div class="main-content">
+            <div class="sequencer-panel">
+                <div class="controls">
+                    <button 
+                        class="btn"
+                        :class="{ 'playing': isPlaying }"
+                        @click="togglePlay()"
+                        x-text="isPlaying ? '⏸ PAUSE' : '▶ PLAY'"
+                    ></button>
+                    
+                    <button class="btn" @click="clear()">🗑 CLEAR</button>
+                    
+                    <button class="btn" @click="randomize()">🎲 RANDOM</button>
+                    
+                    <div class="bpm-control">
+                        <label>BPM:</label>
+                        <input 
+                            type="number" 
+                            x-model="bpm" 
+                            min="160" 
+                            max="220" 
+                            step="5"
+                            @change="updateTempo()"
+                        >
+                    </div>
+                </div>
+
+                <div class="tts-section">
+                    <div class="tts-controls">
+                        <input 
+                            type="text" 
+                            x-model="ttsText" 
+                            placeholder="Tape un texte absurde..."
+                            class="tts-input"
+                            @keyup.enter="speakText()"
+                        >
+                        <input 
+                            type="number" 
+                            x-model="ttsRepeat" 
+                            min="1" 
+                            max="10" 
+                            class="tts-repeat"
+                            placeholder="x"
+                        >
+                        <button class="btn btn-tts" @click="speakText()">🔊 PARLE</button>
+                        <button class="btn btn-tts" @click="randomAbsurdText()">🎲 TEXTE</button>
+                    </div>
+                </div>
+
+                <div class="track-label">🔊 MAIN KICK</div>
+                <div class="sequencer-grid">
+                    <template x-for="(step, index) in tracks.kick1" :key="'k1-'+index">
+                        <div 
+                            class="step"
+                            :class="{ 
+                                'active': step, 
+                                'playing': currentStep === index && isPlaying 
+                            }"
+                            @click="toggleStep(0, index)"
+                        ></div>
+                    </template>
+                </div>
+
+                <div class="track-label">💥 DISTORTED KICK</div>
+                <div class="sequencer-grid">
+                    <template x-for="(step, index) in tracks.kick2" :key="'k2-'+index">
+                        <div 
+                            class="step"
+                            :class="{ 
+                                'active': step, 
+                                'playing': currentStep === index && isPlaying 
+                            }"
+                            @click="toggleStep(1, index)"
+                        ></div>
+                    </template>
+                </div>
+
+                <div class="track-label">⚡ REVERSE KICK</div>
+                <div class="sequencer-grid">
+                    <template x-for="(step, index) in tracks.kick3" :key="'k3-'+index">
+                        <div 
+                            class="step"
+                            :class="{ 
+                                'active': step, 
+                                'playing': currentStep === index && isPlaying 
+                            }"
+                            @click="toggleStep(2, index)"
+                        ></div>
+                    </template>
+                </div>
+
+                <div class="track-label">🎚️ SUB KICK</div>
+                <div class="sequencer-grid">
+                    <template x-for="(step, index) in tracks.kick4" :key="'k4-'+index">
+                        <div 
+                            class="step"
+                            :class="{ 
+                                'active': step, 
+                                'playing': currentStep === index && isPlaying 
+                            }"
+                            @click="toggleStep(3, index)"
+                        ></div>
+                    </template>
+                </div>
+
+                <div class="track-label">🦆 CANARD MORT</div>
+                <div class="sequencer-grid">
+                    <template x-for="(step, index) in tracks.duck" :key="'duck-'+index">
+                        <div 
+                            class="step"
+                            :class="{ 
+                                'active': step, 
+                                'playing': currentStep === index && isPlaying 
+                            }"
+                            @click="toggleStep(4, index)"
+                            style="border-color: #ff00ff;"
+                        ></div>
+                    </template>
+                </div>
+
+                <div class="track-label">🏍️ MOTO</div>
+                <div class="sequencer-grid">
+                    <template x-for="(step, index) in tracks.moto" :key="'moto-'+index">
+                        <div 
+                            class="step"
+                            :class="{ 
+                                'active': step, 
+                                'playing': currentStep === index && isPlaying 
+                            }"
+                            @click="toggleStep(5, index)"
+                            style="border-color: #00ffff;"
+                        ></div>
+                    </template>
+                </div>
+
+                <div class="track-label">🔥 GROSSE BASSE SALE</div>
+                <div class="sequencer-grid">
+                    <template x-for="(step, index) in tracks.bass" :key="'bass-'+index">
+                        <div 
+                            class="step"
+                            :class="{ 
+                                'active': step, 
+                                'playing': currentStep === index && isPlaying 
+                            }"
+                            @click="toggleStep(6, index)"
+                            style="border-color: #00ff00;"
+                        ></div>
+                    </template>
+                </div>
+
+                <div class="track-label">🎪 WTF !?</div>
+                <div class="sequencer-grid">
+                    <template x-for="(step, index) in tracks.wtf" :key="'wtf-'+index">
+                        <div 
+                            class="step"
+                            :class="{ 
+                                'active': step, 
+                                'playing': currentStep === index && isPlaying 
+                            }"
+                            @click="toggleStep(7, index)"
+                            style="border-color: #ff69b4;"
+                        ></div>
+                    </template>
+                </div>
+
+                <div class="visualizer">
+                    <template x-for="i in 16" :key="i">
+                        <div 
+                            class="visualizer-bar"
+                            :style="`height: ${visualizerHeights[i-1]}%`"
+                        ></div>
+                    </template>
+                </div>
+            </div>
+
+            <div class="dj-panel">
+                <canvas id="granim-canvas"></canvas>
+                
+                <div class="dj-container">
+                    <div class="dj-stage">
+                        <div class="dj-body">
+                            <div class="dj-tshirt"></div>
+                            <div class="dj-head">
+                                <div class="dj-sunglasses"></div>
+                                <div class="dj-smile"></div>
+                            </div>
+                            <div 
+                                class="dj-arm"
+                                :class="{ 'pumping': isPumping }"
+                            >
+                                <div class="dj-hand"></div>
+                            </div>
+                        </div>
+                        <div class="dj-deck"></div>
+                    </div>
+                    
+                    <div class="crowd">
+                        <template x-for="i in 8" :key="i">
+                            <div 
+                                class="crowd-person"
+                                :class="{ 'active': isPlaying && (currentStep % 4 === 0) }"
+                            ></div>
+                        </template>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="info-footer">
+            HARDCORE KICK SEQUENCER v1.0 | MADE WITH 💣 FOR THARKEN
+        </div>
+
+        <div class="kick-flash" :class="{ 'active': flashActive }"></div>
+    </div>
+
+    <script>
+        const voices = window.speechSynthesis.getVoices();
+        const frenchVoices = voices.filter(voice => voice.lang.startsWith('fr'));
+
+        function getRandomFloat(min, max) {
+            return Math.random() * (max - min) + min;
+        }
+        function sequencer() {
+            return {
+                tracks: {
+                    kick1: Array(16).fill(false), // Main kick
+                    kick2: Array(16).fill(false), // Distorted kick
+                    kick3: Array(16).fill(false), // Reverse kick
+                    kick4: Array(16).fill(false), // Sub kick
+                    duck: Array(16).fill(false),  // Dead duck screechy lead
+                    moto: Array(16).fill(false),  // Motorcycle rev
+                    bass: Array(16).fill(false),  // Dirty bass
+                    wtf: Array(16).fill(false)    // Completely absurd sound
+                },
+                currentStep: 0,
+                isPlaying: false,
+                bpm: 200,
+                kickCount: 0,
+                isPumping: false,
+                flashActive: false,
+                visualizerHeights: Array(16).fill(0),
+                intervalId: null,
+                audioContext: null,
+                ttsText: '',
+                ttsRepeat: 3,
+                currentRepeat: 0,
+                granimInstance: null,
+                absurdTexts: [
+                    "Mon kick est plus gros que ta basse",
+                    "Fat kicks only, baby!",
+                    "Trop sâle ce synthe",
+                    "Tharken va détruire la piste de danse",
+                    "I was on pills",
+                    "Les sub-bass mangent des pommes de terre",
+                    "J'ai mis de la distorsion sur mon grille-pain",
+                    "Le hardcore c'est comme les mathématiques mais avec plus de kicks",
+                    "La basse sale nettoie les âmes",
+                    "200 BPM c'est trop lent pour moi",
+                    "Je code des kick drums en mangeant des frites",
+                    "Le canard mort est vivant dans mon synthé",
+                    "La moto fait vroumvroum dans mes oreilles",
+                    "Hardcore techno breakfast cereal",
+                    "Chicken banana"
+                ],
+
+                init() {
+                    // Initialize with a hardcore pattern
+                    this.tracks.kick1[0] = true;
+                    this.tracks.kick1[4] = true;
+                    this.tracks.kick1[8] = true;
+                    this.tracks.kick1[12] = true;
+                    
+                    this.tracks.kick2[2] = true;
+                    this.tracks.kick2[6] = true;
+                    this.tracks.kick2[10] = true;
+                    this.tracks.kick2[14] = true;
+                    
+                    this.tracks.kick4[0] = true;
+                    this.tracks.kick4[8] = true;
+                    
+                    this.tracks.duck[3] = true;
+                    this.tracks.duck[7] = true;
+                    this.tracks.duck[11] = true;
+                    this.tracks.duck[15] = true;
+                    
+                    this.tracks.moto[1] = true;
+                    this.tracks.moto[9] = true;
+                    
+                    this.tracks.bass[2] = true;
+                    this.tracks.bass[6] = true;
+                    this.tracks.bass[10] = true;
+                    this.tracks.bass[14] = true;
+                    
+                    this.tracks.wtf[5] = true;
+                    this.tracks.wtf[13] = true;
+                    
+                    // Initialize audio context on first user interaction
+                    document.addEventListener('click', () => {
+                        if (!this.audioContext) {
+                            this.audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                        }
+                    }, { once: true });
+
+                    // Initialize Granim.js for WTF effects
+                    this.granimInstance = new Granim({
+                        element: '#granim-canvas',
+                        direction: 'radial',
+                        isPausedWhenNotInView: true,
+                        states: {
+                            "default-state": {
+                                gradients: [
+                                    ['#ff0000', '#ffff00'],
+                                    ['#ff00ff', '#00ffff'],
+                                    ['#ffff00', '#ff0000']
+                                ],
+                                transitionSpeed: 2000
+                            }
+                        }
+                    });
+                },
+
+                togglePlay() {
+                    this.isPlaying = !this.isPlaying;
+                    
+                    if (this.isPlaying) {
+                        this.startSequencer();
+                    } else {
+                        this.stopSequencer();
+                    }
+                },
+
+                startSequencer() {
+                    const stepDuration = (60 / this.bpm) * 1000 / 4; // 16th notes
+                    
+                    this.intervalId = setInterval(() => {
+                        let kickPlayed = false;
+                        
+                        // Check each track
+                        if (this.tracks.kick1[this.currentStep]) {
+                            this.playKick(1);
+                            kickPlayed = true;
+                        }
+                        if (this.tracks.kick2[this.currentStep]) {
+                            this.playKick(2);
+                            kickPlayed = true;
+                        }
+                        if (this.tracks.kick3[this.currentStep]) {
+                            this.playKick(3);
+                            kickPlayed = true;
+                        }
+                        if (this.tracks.kick4[this.currentStep]) {
+                            this.playKick(4);
+                            kickPlayed = true;
+                        }
+                        if (this.tracks.duck[this.currentStep]) {
+                            this.playKick(5);
+                            kickPlayed = true;
+                        }
+                        if (this.tracks.moto[this.currentStep]) {
+                            this.playKick(6);
+                            kickPlayed = true;
+                        }
+                        if (this.tracks.bass[this.currentStep]) {
+                            this.playKick(7);
+                            kickPlayed = true;
+                        }
+                        if (this.tracks.wtf[this.currentStep]) {
+                            this.playKick(8);
+                            kickPlayed = true;
+                        }
+                        
+                        if (kickPlayed) {
+                            this.triggerVisuals();
+                        }
+                        
+                        this.updateVisualizer(this.currentStep);
+                        this.currentStep = (this.currentStep + 1) % 16;
+                    }, stepDuration);
+                },
+
+                stopSequencer() {
+                    if (this.intervalId) {
+                        clearInterval(this.intervalId);
+                        this.intervalId = null;
+                    }
+                    this.currentStep = 0;
+                },
+
+                playKick(type) {
+                    if (!this.audioContext) return;
+
+                    const now = this.audioContext.currentTime;
+                    
+                    switch(type) {
+                        case 1: // Main Kick
+                            this.createMainKick(now);
+                            break;
+                        case 2: // Distorted Kick
+                            this.createDistortedKick(now);
+                            break;
+                        case 3: // Reverse Kick
+                            this.createReverseKick(now);
+                            break;
+                        case 4: // Sub Kick
+                            this.createSubKick(now);
+                            break;
+                        case 5: // Dead Duck
+                            this.createDeadDuck(now);
+                            break;
+                        case 6: // Motorcycle Rev
+                            this.createMotoRev(now);
+                            break;
+                        case 7: // Dirty Bass
+                            this.createDirtyBass(now);
+                            break;
+                        case 8: // WTF Sound
+                            this.createWTFSound(now);
+                            break;
+                    }
+                },
+
+                createMainKick(now) {
+                    const osc = this.audioContext.createOscillator();
+                    const gain = this.audioContext.createGain();
+
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(150, now);
+                    osc.frequency.exponentialRampToValueAtTime(40, now + 0.1);
+
+                    gain.gain.setValueAtTime(0.3, now); // Reduced from 0.6
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+
+                    osc.connect(gain);
+                    gain.connect(this.audioContext.destination);
+
+                    osc.start(now);
+                    osc.stop(now + 0.3);
+                },
+
+                createDistortedKick(now) {
+                    const osc = this.audioContext.createOscillator();
+                    const gain = this.audioContext.createGain();
+                    const distortion = this.audioContext.createWaveShaper();
+
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(160, now);
+                    osc.frequency.exponentialRampToValueAtTime(50, now + 0.08);
+
+                    gain.gain.setValueAtTime(0.4, now); // Reduced from 0.8
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+
+                    // Heavy distortion
+                    const curve = new Float32Array(256);
+                    for (let i = 0; i < 128; i++) {
+                        const x = i / 128;
+                        curve[128 + i] = Math.tanh(x * 5);
+                        curve[128 - i] = -Math.tanh(x * 5);
+                    }
+                    distortion.curve = curve;
+
+                    osc.connect(distortion);
+                    distortion.connect(gain);
+                    gain.connect(this.audioContext.destination);
+
+                    osc.start(now);
+                    osc.stop(now + 0.25);
+                },
+
+                createReverseKick(now) {
+                    const osc = this.audioContext.createOscillator();
+                    const gain = this.audioContext.createGain();
+
+                    osc.type = 'sine';
+                    // Reverse sweep - pitch goes up
+                    osc.frequency.setValueAtTime(35, now);
+                    osc.frequency.exponentialRampToValueAtTime(120, now + 0.15);
+
+                    // Reverse envelope - crescendo
+                    gain.gain.setValueAtTime(0.01, now);
+                    gain.gain.exponentialRampToValueAtTime(0.25, now + 0.15); // Reduced from 0.5
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.16);
+
+                    osc.connect(gain);
+                    gain.connect(this.audioContext.destination);
+
+                    osc.start(now);
+                    osc.stop(now + 0.16);
+                },
+
+                createSubKick(now) {
+                    const osc = this.audioContext.createOscillator();
+                    const gain = this.audioContext.createGain();
+
+                    osc.type = 'sine';
+                    // Very low frequency
+                    osc.frequency.setValueAtTime(80, now);
+                    osc.frequency.exponentialRampToValueAtTime(25, now + 0.2);
+
+                    gain.gain.setValueAtTime(0.35, now); // Reduced from 0.7
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.4);
+
+                    osc.connect(gain);
+                    gain.connect(this.audioContext.destination);
+
+                    osc.start(now);
+                    osc.stop(now + 0.4);
+                },
+
+                createDeadDuck(now) {
+                    // Classic hardcore "dead duck" screechy lead
+                    const osc1 = this.audioContext.createOscillator();
+                    const osc2 = this.audioContext.createOscillator();
+                    const gain = this.audioContext.createGain();
+                    const distortion = this.audioContext.createWaveShaper();
+                    const filter = this.audioContext.createBiquadFilter();
+
+                    // Two detuned sawtooth oscillators for thickness
+                    osc1.type = 'sawtooth';
+                    osc2.type = 'sawtooth';
+                    
+                    // High pitched with aggressive downward sweep
+                    osc1.frequency.setValueAtTime(1200, now);
+                    osc1.frequency.exponentialRampToValueAtTime(300, now + 0.12);
+                    
+                    osc2.frequency.setValueAtTime(1205, now); // Slightly detuned
+                    osc2.frequency.exponentialRampToValueAtTime(305, now + 0.12);
+
+                    // Aggressive envelope
+                    gain.gain.setValueAtTime(0.25, now); // Reduced from 0.5
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.15);
+
+                    // Harsh distortion
+                    const curve = new Float32Array(256);
+                    for (let i = 0; i < 128; i++) {
+                        const x = i / 128;
+                        curve[128 + i] = Math.tanh(x * 8); // Heavy distortion
+                        curve[128 - i] = -Math.tanh(x * 8);
+                    }
+                    distortion.curve = curve;
+
+                    // Low-pass filter sweep for extra screech
+                    filter.type = 'lowpass';
+                    filter.frequency.setValueAtTime(4000, now);
+                    filter.frequency.exponentialRampToValueAtTime(800, now + 0.12);
+                    filter.Q.value = 8; // Resonance for extra harshness
+
+                    // Chain everything
+                    osc1.connect(distortion);
+                    osc2.connect(distortion);
+                    distortion.connect(filter);
+                    filter.connect(gain);
+                    gain.connect(this.audioContext.destination);
+
+                    osc1.start(now);
+                    osc2.start(now);
+                    osc1.stop(now + 0.15);
+                    osc2.stop(now + 0.15);
+                },
+
+                createMotoRev(now) {
+                    // Motorcycle engine rev - aggressive upward pitch sweep
+                    const osc1 = this.audioContext.createOscillator();
+                    const osc2 = this.audioContext.createOscillator();
+                    const osc3 = this.audioContext.createOscillator();
+                    const gain = this.audioContext.createGain();
+                    const distortion = this.audioContext.createWaveShaper();
+                    const filter = this.audioContext.createBiquadFilter();
+
+                    // Multiple oscillators for engine texture
+                    osc1.type = 'sawtooth';
+                    osc2.type = 'square';
+                    osc3.type = 'sawtooth';
+                    
+                    // Aggressive upward rev - starts low, goes HIGH
+                    const startFreq = 400;
+                    const endFreq = 2500;
+                    
+                    osc1.frequency.setValueAtTime(startFreq, now);
+                    osc1.frequency.exponentialRampToValueAtTime(endFreq, now + 0.25);
+                    
+                    osc2.frequency.setValueAtTime(startFreq * 1.5, now);
+                    osc2.frequency.exponentialRampToValueAtTime(endFreq * 1.5, now + 0.25);
+                    
+                    osc3.frequency.setValueAtTime(startFreq * 0.5, now);
+                    osc3.frequency.exponentialRampToValueAtTime(endFreq * 0.5, now + 0.25);
+
+                    // Engine rev envelope - quick attack, sustain, quick release
+                    gain.gain.setValueAtTime(0.01, now);
+                    gain.gain.exponentialRampToValueAtTime(0.25, now + 0.05); // Reduced from 0.5
+                    gain.gain.setValueAtTime(0.25, now + 0.2);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.28);
+
+                    // Aggressive distortion for engine grit
+                    const curve = new Float32Array(256);
+                    for (let i = 0; i < 128; i++) {
+                        const x = i / 128;
+                        curve[128 + i] = Math.tanh(x * 6);
+                        curve[128 - i] = -Math.tanh(x * 6);
+                    }
+                    distortion.curve = curve;
+
+                    // High-pass filter that opens up as the rev climbs
+                    filter.type = 'highpass';
+                    filter.frequency.setValueAtTime(300, now);
+                    filter.frequency.exponentialRampToValueAtTime(800, now + 0.25);
+                    filter.Q.value = 5; // Some resonance for character
+
+                    // Chain everything
+                    osc1.connect(distortion);
+                    osc2.connect(distortion);
+                    osc3.connect(distortion);
+                    distortion.connect(filter);
+                    filter.connect(gain);
+                    gain.connect(this.audioContext.destination);
+
+                    osc1.start(now);
+                    osc2.start(now);
+                    osc3.start(now);
+                    osc1.stop(now + 0.3);
+                    osc2.stop(now + 0.3);
+                    osc3.stop(now + 0.3);
+                },
+
+                createDirtyBass(now) {
+                    // FAT dirty bass that HITS - hardcore wobble bass
+                    const osc1 = this.audioContext.createOscillator();
+                    const osc2 = this.audioContext.createOscillator();
+                    const osc3 = this.audioContext.createOscillator();
+                    const gain = this.audioContext.createGain();
+                    const distortion = this.audioContext.createWaveShaper();
+                    const filter = this.audioContext.createBiquadFilter();
+                    const lfo = this.audioContext.createOscillator();
+                    const lfoGain = this.audioContext.createGain();
+
+                    // Three oscillators for THICC bass
+                    osc1.type = 'sawtooth';
+                    osc2.type = 'square';
+                    osc3.type = 'triangle';
+                    
+                    // Bass frequencies with slight wobble
+                    const baseFreq = 55; // Low A
+                    osc1.frequency.setValueAtTime(baseFreq, now);
+                    osc2.frequency.setValueAtTime(baseFreq * 2.01, now); // Slightly detuned octave
+                    osc3.frequency.setValueAtTime(baseFreq * 0.5, now); // Sub octave
+
+                    // LFO for wobble/grit
+                    lfo.type = 'sine';
+                    lfo.frequency.value = 7; // Wobble speed
+                    lfoGain.gain.value = 300; // Wobble depth
+                    
+                    lfo.connect(lfoGain);
+                    lfoGain.connect(filter.frequency);
+
+                    // DIRTY distortion - really crunchy
+                    const curve = new Float32Array(256);
+                    for (let i = 0; i < 128; i++) {
+                        const x = i / 128;
+                        // Extreme asymmetric distortion for grit
+                        curve[128 + i] = Math.tanh(x * 10);
+                        curve[128 - i] = -Math.tanh(x * 10);
+                    }
+                    distortion.curve = curve;
+
+                    // Filter for character
+                    filter.type = 'lowpass';
+                    filter.frequency.setValueAtTime(800, now);
+                    filter.frequency.exponentialRampToValueAtTime(200, now + 0.2);
+                    filter.Q.value = 12; // High resonance for SCREECH
+
+                    // Punchy envelope
+                    gain.gain.setValueAtTime(0.45, now); // Reduced from 0.9
+                    gain.gain.setValueAtTime(0.35, now + 0.05); // Reduced from 0.7
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
+
+                    // Chain: oscs -> distortion -> filter (with LFO) -> gain -> output
+                    osc1.connect(distortion);
+                    osc2.connect(distortion);
+                    osc3.connect(distortion);
+                    distortion.connect(filter);
+                    filter.connect(gain);
+                    gain.connect(this.audioContext.destination);
+
+                    osc1.start(now);
+                    osc2.start(now);
+                    osc3.start(now);
+                    lfo.start(now);
+                    
+                    osc1.stop(now + 0.35);
+                    osc2.stop(now + 0.35);
+                    osc3.stop(now + 0.35);
+                    lfo.stop(now + 0.35);
+                },
+
+                createWTFSound(now) {
+                    // Trigger Granim effect
+                    const canvas = document.getElementById('granim-canvas');
+                    canvas.classList.add('active');
+                    setTimeout(() => {
+                        canvas.classList.remove('active');
+                    }, 1000);
+
+                    // COMPLETELY ABSURD sound - random laser zaps, cartoon boings, alien sounds
+                    // Different sound each time for maximum WTF
+                    const random = Math.random();
+                    
+                    if (random < 0.25) {
+                        // Laser zap
+                        const osc = this.audioContext.createOscillator();
+                        const gain = this.audioContext.createGain();
+                        const filter = this.audioContext.createBiquadFilter();
+                        
+                        osc.type = 'sawtooth';
+                        osc.frequency.setValueAtTime(3000, now);
+                        osc.frequency.exponentialRampToValueAtTime(100, now + 0.08);
+                        
+                        filter.type = 'bandpass';
+                        filter.frequency.value = 1500;
+                        filter.Q.value = 15;
+                        
+                        gain.gain.setValueAtTime(0.2, now); // Reduced from 0.4
+                        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.1);
+                        
+                        osc.connect(filter);
+                        filter.connect(gain);
+                        gain.connect(this.audioContext.destination);
+                        
+                        osc.start(now);
+                        osc.stop(now + 0.1);
+                        
+                    } else if (random < 0.5) {
+                        // Cartoon boing
+                        const osc = this.audioContext.createOscillator();
+                        const gain = this.audioContext.createGain();
+                        
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(800, now);
+                        osc.frequency.setValueAtTime(200, now + 0.05);
+                        osc.frequency.setValueAtTime(600, now + 0.1);
+                        osc.frequency.setValueAtTime(150, now + 0.15);
+                        
+                        gain.gain.setValueAtTime(0.25, now); // Reduced from 0.5
+                        gain.gain.setValueAtTime(0.12, now + 0.05); // Reduced from 0.25
+                        gain.gain.setValueAtTime(0.06, now + 0.1); // Reduced from 0.12
+                        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.2);
+                        
+                        osc.connect(gain);
+                        gain.connect(this.audioContext.destination);
+                        
+                        osc.start(now);
+                        osc.stop(now + 0.2);
+                        
+                    } else if (random < 0.75) {
+                        // Alien warble
+                        const osc1 = this.audioContext.createOscillator();
+                        const osc2 = this.audioContext.createOscillator();
+                        const gain = this.audioContext.createGain();
+                        const lfo = this.audioContext.createOscillator();
+                        const lfoGain = this.audioContext.createGain();
+                        
+                        osc1.type = 'sine';
+                        osc2.type = 'sine';
+                        osc1.frequency.value = 440;
+                        osc2.frequency.value = 660;
+                        
+                        lfo.type = 'sine';
+                        lfo.frequency.value = 13;
+                        lfoGain.gain.value = 100;
+                        
+                        lfo.connect(lfoGain);
+                        lfoGain.connect(osc1.frequency);
+                        lfoGain.connect(osc2.frequency);
+                        
+                        gain.gain.setValueAtTime(0.15, now); // Reduced from 0.3
+                        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+                        
+                        osc1.connect(gain);
+                        osc2.connect(gain);
+                        gain.connect(this.audioContext.destination);
+                        
+                        osc1.start(now);
+                        osc2.start(now);
+                        lfo.start(now);
+                        osc1.stop(now + 0.3);
+                        osc2.stop(now + 0.3);
+                        lfo.stop(now + 0.3);
+                        
+                    } else {
+                        // Video game power-up sound
+                        const osc = this.audioContext.createOscillator();
+                        const gain = this.audioContext.createGain();
+                        
+                        osc.type = 'square';
+                        
+                        // Arpeggio up
+                        const notes = [261.63, 329.63, 392, 523.25]; // C E G C
+                        notes.forEach((freq, i) => {
+                            osc.frequency.setValueAtTime(freq, now + i * 0.05);
+                        });
+                        
+                        gain.gain.setValueAtTime(0.12, now); // Reduced from 0.25
+                        gain.gain.setValueAtTime(0.12, now + 0.15);
+                        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+                        
+                        osc.connect(gain);
+                        gain.connect(this.audioContext.destination);
+                        
+                        osc.start(now);
+                        osc.stop(now + 0.25);
+                    }
+                },
+
+                triggerVisuals() {
+                    this.isPumping = true;
+                    this.flashActive = true;
+                    this.kickCount++;
+
+                    setTimeout(() => {
+                        this.isPumping = false;
+                        this.flashActive = false;
+                    }, 100);
+                },
+
+                toggleStep(trackIndex, stepIndex) {
+                    const trackNames = ['kick1', 'kick2', 'kick3', 'kick4', 'duck', 'moto', 'bass', 'wtf'];
+                    this.tracks[trackNames[trackIndex]][stepIndex] = !this.tracks[trackNames[trackIndex]][stepIndex];
+                },
+
+                clear() {
+                    this.tracks.kick1 = Array(16).fill(false);
+                    this.tracks.kick2 = Array(16).fill(false);
+                    this.tracks.kick3 = Array(16).fill(false);
+                    this.tracks.kick4 = Array(16).fill(false);
+                    this.tracks.duck = Array(16).fill(false);
+                    this.tracks.moto = Array(16).fill(false);
+                    this.tracks.bass = Array(16).fill(false);
+                    this.tracks.wtf = Array(16).fill(false);
+                    this.kickCount = 0;
+                },
+
+                randomize() {
+                    // Create hardcore patterns for each track
+                    this.tracks.kick1 = Array(16).fill(false).map(() => Math.random() > 0.65);
+                    this.tracks.kick2 = Array(16).fill(false).map(() => Math.random() > 0.75);
+                    this.tracks.kick3 = Array(16).fill(false).map(() => Math.random() > 0.85);
+                    this.tracks.kick4 = Array(16).fill(false).map(() => Math.random() > 0.7);
+                    this.tracks.duck = Array(16).fill(false).map(() => Math.random() > 0.8); // More sparse
+                    this.tracks.moto = Array(16).fill(false).map(() => Math.random() > 0.88); // Very sparse
+                    this.tracks.bass = Array(16).fill(false).map(() => Math.random() > 0.72); // Medium
+                    this.tracks.wtf = Array(16).fill(false).map(() => Math.random() > 0.92); // Ultra sparse for surprise
+                    
+                    // Always have main kick on the 1
+                    this.tracks.kick1[0] = true;
+                },
+
+                updateTempo() {
+                    if (this.isPlaying) {
+                        this.stopSequencer();
+                        this.startSequencer();
+                    }
+                },
+
+                updateVisualizer(step) {
+                    // Create visual feedback based on active tracks
+                    this.visualizerHeights = this.visualizerHeights.map((h, i) => {
+                        if (i === step) {
+                            let height = 0;
+                            if (this.tracks.kick1[step]) height += 12;
+                            if (this.tracks.kick2[step]) height += 12;
+                            if (this.tracks.kick3[step]) height += 12;
+                            if (this.tracks.kick4[step]) height += 12;
+                            if (this.tracks.duck[step]) height += 13;
+                            if (this.tracks.moto[step]) height += 13;
+                            if (this.tracks.bass[step]) height += 13;
+                            if (this.tracks.wtf[step]) height += 13; // WTF adds surprise
+                            return height > 0 ? height : 15;
+                        }
+                        return h * 0.8; // Decay
+                    });
+                },
+
+                getPatternDensity() {
+                    const total = Object.values(this.tracks).reduce((sum, track) => {
+                        return sum + track.filter(s => s).length;
+                    }, 0);
+                    return Math.round((total / 128) * 100); // 8 tracks x 16 steps = 128
+                },
+
+                randomAbsurdText() {
+                    this.ttsText = this.absurdTexts[Math.floor(Math.random() * this.absurdTexts.length)];
+                },
+
+                speakText() {
+                    if (!this.ttsText.trim()) {
+                        this.randomAbsurdText();
+                    }
+
+                    if ('speechSynthesis' in window) {
+                        // Cancel any ongoing speech
+                        window.speechSynthesis.cancel();
+                        
+                        // Reset repeat counter
+                        this.currentRepeat = 0;
+                        
+                        // Start the repeat sequence
+                        this.speakWithRepeat();
+                    } else {
+                        alert('Ton navigateur ne supporte pas le Web Speech API, désolé! 😢');
+                    }
+                },
+                getUtterance(){
+                    const utterance = new SpeechSynthesisUtterance(this.ttsText);
+
+                    // Make it sound more hardcore/absurd
+                    utterance.rate = getRandomFloat(.8, 1.5); // Faster
+                    utterance.pitch = getRandomFloat(.2,.8) // Lower pitch for more hardcore feel
+                    utterance.volume = 2.0;
+
+                    // Try to get a French voice if available
+                    const frenchVoice = frenchVoices[Math.floor(Math.random() * frenchVoices.length)];
+
+                    if (frenchVoice) {
+                        utterance.voice = frenchVoice;
+                    }
+                    return utterance;
+                },
+                speakWithRepeat() {
+                    const utterance = this.getUtterance();
+
+                    // Add audio effects when speech starts
+                    utterance.onstart = () => {
+                        if (this.audioContext) {
+                            this.createSpeechEffect();
+                        }
+                    };
+
+                    // Handle end of utterance - repeat or start music
+                    utterance.onend = () => {
+                        this.currentRepeat++;
+                        
+                        if (this.currentRepeat < this.ttsRepeat) {
+                            // Continue repeating
+                            setTimeout(() => {
+                                this.speakWithRepeat();
+                            }, 300); // Small pause between repeats
+                        } else {
+                            // Done repeating - START THE MUSIC! 🔥
+                            setTimeout(() => {
+                                if (!this.isPlaying) {
+                                    this.togglePlay();
+                                }
+                                // Speak one more time WHILE the music plays
+                                setTimeout(() => {
+                                    this.speakOnce();
+                                }, 200);
+                            }, 500); // Half second pause before dropping the beat
+                        }
+                    };
+
+                    window.speechSynthesis.speak(utterance);
+                },
+
+                speakOnce() {
+                    const utterance = this.getUtterance();
+
+                    utterance.onstart = () => {
+                        if (this.audioContext) {
+                            this.createSpeechEffect();
+                        }
+                    };
+
+                    window.speechSynthesis.speak(utterance);
+                },
+
+                createSpeechEffect() {
+                    // Create accompanying sound effects for the speech - LOUDER VERSION
+                    const now = this.audioContext.currentTime;
+                    
+                    // BIG KICK at the start to announce the speech
+                    const kickOsc = this.audioContext.createOscillator();
+                    const kickGain = this.audioContext.createGain();
+                    
+                    kickOsc.type = 'sine';
+                    kickOsc.frequency.setValueAtTime(150, now);
+                    kickOsc.frequency.exponentialRampToValueAtTime(40, now + 0.1);
+                    
+                    kickGain.gain.setValueAtTime(1.5, now);
+                    kickGain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+                    
+                    kickOsc.connect(kickGain);
+                    kickGain.connect(this.audioContext.destination);
+                    
+                    kickOsc.start(now);
+                    kickOsc.stop(now + 0.3);
+                    
+                    // Background drone effect - MUCH LOUDER
+                    const osc = this.audioContext.createOscillator();
+                    const gain = this.audioContext.createGain();
+                    const filter = this.audioContext.createBiquadFilter();
+                    const lfo = this.audioContext.createOscillator();
+                    const lfoGain = this.audioContext.createGain();
+                    
+                    osc.type = 'sawtooth';
+                    osc.frequency.value = 110;
+                    
+                    // Add wobble for more presence
+                    lfo.type = 'sine';
+                    lfo.frequency.value = 5;
+                    lfoGain.gain.value = 50;
+                    
+                    lfo.connect(lfoGain);
+                    lfoGain.connect(filter.frequency);
+                    
+                    filter.type = 'lowpass';
+                    filter.frequency.value = 400;
+                    filter.Q.value = 8;
+                    
+                    // LOUDER gain
+                    gain.gain.setValueAtTime(0.3, now);
+                    gain.gain.setValueAtTime(0.3, now + 2);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 3);
+                    
+                    osc.connect(filter);
+                    filter.connect(gain);
+                    gain.connect(this.audioContext.destination);
+                    
+                    osc.start(now);
+                    lfo.start(now);
+                    osc.stop(now + 3);
+                    lfo.stop(now + 3);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
